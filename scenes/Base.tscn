@@ -1,0 +1,109 @@
+[gd_scene load_steps=13 format=3 uid="uid://pcjhov7e8lwb"]
+
+[ext_resource type="Script" uid="uid://b5hkvel884xap" path="res://scripts/character.gd" id="1_58kua"]
+[ext_resource type="Texture2D" uid="uid://b21oa7xcl30na" path="res://assets/icon.svg" id="2_nopgj"]
+[ext_resource type="Texture2D" uid="uid://c4ml88q43lcfv" path="res://assets/godotwings.png" id="3_4p605"]
+[ext_resource type="Script" uid="uid://dutgmykn2j4bv" path="res://scripts/camera.gd" id="3_22hco"]
+[ext_resource type="Script" uid="uid://bn85wfdtubd7w" path="res://scripts/obstacle_spawner.gd" id="4_swcnr"]
+[ext_resource type="PackedScene" uid="uid://b00ahsph0k04y" path="res://scenes/rock.tscn" id="5_nopgj"]
+[ext_resource type="PackedScene" uid="uid://8jxt5crby4ud" path="res://scenes/wings_powerup.tscn" id="6_2lvr1"]
+[ext_resource type="PackedScene" uid="uid://o73ckcmr046h" path="res://scenes/moving_obstacle.tscn" id="6_6ol3t"]
+[ext_resource type="Script" uid="uid://b0ta14igt1dbe" path="res://scripts/game_manager.gd" id="6_22hco"]
+[ext_resource type="PackedScene" uid="uid://bmlex5i0vqu2u" path="res://scenes/falling_obstacle.tscn" id="7_4p605"]
+[ext_resource type="Script" uid="uid://tkchiyrd2sre" path="res://scripts/control.gd" id="7_swcnr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0hol4"]
+size = Vector2(80, 80)
+
+[node name="Game" type="Node2D"]
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(0, 192)
+script = ExtResource("1_58kua")
+wings_duration = 2.0
+wings_fly_speed = 200.0
+normal_texture = ExtResource("2_nopgj")
+wings_texture = ExtResource("3_4p605")
+climb_distance = 100.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+texture = ExtResource("2_nopgj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("RectangleShape2D_0hol4")
+
+[node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("player") groups=["camera"]]
+script = ExtResource("3_22hco")
+scroll_speed = 100.0
+player = NodePath("../Player")
+
+[node name="ObstacleSpawner" type="Node2D" parent="." groups=["spawner"]]
+script = ExtResource("4_swcnr")
+rock_scene = ExtResource("5_nopgj")
+moving_obstacle_scene = ExtResource("6_6ol3t")
+falling_obstacle_scene = ExtResource("7_4p605")
+wings_scene = ExtResource("6_2lvr1")
+spawn_distance_above_camera = 500.0
+minimum_vertical_spacing = 350.0
+
+[node name="GameManager" type="Node" parent="." groups=["game_manager"]]
+script = ExtResource("6_22hco")
+difficulty_increase_interval = 2.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_direction = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -304.0
+offset_top = -440.0
+offset_right = -304.0
+offset_bottom = -440.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_swcnr")
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = 368.0
+offset_top = 544.0
+offset_right = 408.0
+offset_bottom = 567.0
+
+[node name="HighScoreLabel" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = 752.0
+offset_top = 544.0
+offset_right = 838.0
+offset_bottom = 567.0
+text = "High score:"
+
+[node name="StartMessage" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = 496.0
+offset_top = 880.0
+offset_right = 707.0
+offset_bottom = 981.0
+text = "Press SPACE to Start
+
+Play pressing
+Q (Left) W (Middle) E (Right)"
+horizontal_alignment = 1
+
+[node name="GameOverLabel" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = 592.0
+offset_top = 888.0
+offset_right = 632.0
+offset_bottom = 911.0
+
+[node name="DifficultyLabel" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = 752.0
+offset_top = 504.0
+offset_right = 810.0
+offset_bottom = 527.0
+text = "Level: 1"

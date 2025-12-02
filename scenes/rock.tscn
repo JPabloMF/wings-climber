@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://b00ahsph0k04y"]
+
+[ext_resource type="Texture2D" uid="uid://lf5mkqulub18" path="res://assets/rock.png" id="1_6r1ml"]
+[ext_resource type="Script" uid="uid://bimxq5x70teq" path="res://scripts/rock.gd" id="1_55vvm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_55vvm"]
+size = Vector2(333.33252, 233.33276)
+
+[node name="Rock" type="Area2D"]
+scale = Vector2(0.24000055, 0.24000055)
+script = ExtResource("1_55vvm")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_6r1ml")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2.8848644e-05, 16.666643)
+scale = Vector2(1.0000004, 1.0000004)
+shape = SubResource("RectangleShape2D_55vvm")

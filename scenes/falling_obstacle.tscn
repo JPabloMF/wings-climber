@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://bmlex5i0vqu2u"]
+
+[ext_resource type="Script" uid="uid://bhto4yccfwllv" path="res://scripts/falling_obstacle.gd" id="1_utgpf"]
+[ext_resource type="Texture2D" uid="uid://lf5mkqulub18" path="res://assets/rock.png" id="2_cmjly"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_txipb"]
+size = Vector2(80, 80)
+
+[node name="Falling Obstacle" type="Area2D"]
+script = ExtResource("1_utgpf")
+fall_speed = 400.0
+fall_delay = 0.5
+cleanup_distance = 200.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.99999994, 0.874284, 0.3030856, 1)
+position = Vector2(-3.0517578e-05, -1.5258789e-05)
+scale = Vector2(0.3, 0.31473684)
+texture = ExtResource("2_cmjly")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_txipb")

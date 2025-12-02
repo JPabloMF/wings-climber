@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://8jxt5crby4ud"]
+
+[ext_resource type="Script" uid="uid://yqhr5h8y5bcr" path="res://scripts/wings_powerup.gd" id="1_jn3ko"]
+[ext_resource type="Texture2D" uid="uid://bwr7t6v5vdcit" path="res://assets/Red-Bull-Can-PNG-Image.png" id="2_2i1em"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pmui7"]
+size = Vector2(32, 96)
+
+[node name="wings powerup" type="Area2D"]
+script = ExtResource("1_jn3ko")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-3.8146973e-06, 7.999996)
+scale = Vector2(0.07133337, 0.07133337)
+texture = ExtResource("2_2i1em")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_pmui7")
